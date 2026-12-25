@@ -824,6 +824,11 @@ footer {
     animation: none;
   }
 }
+@media (max-width: 760px) {
+  .winter-tree:nth-child(odd) {
+    display: none;
+  }
+}
 .fgrid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
