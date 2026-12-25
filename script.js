@@ -828,4 +828,68 @@
       tp.classList.remove("hop");
     }, 2200);
   });
+  // Winter snow & small shaking Christmas trees along the footer purple line
+  var wl = $("#winter-line");
+  if (wl) {
+    var bank = document.createElement("div");
+    bank.className = "winter-snowbank";
+    wl.appendChild(bank);
+
+    var treeSvg =
+      '<svg viewBox="0 0 11 14" shape-rendering="crispEdges">' +
+      '<rect x="5" y="0" width="1" height="1" fill="#F4C26B"/>' +
+      '<rect x="4" y="1" width="3" height="1" fill="#2d6a4f"/>' +
+      '<rect x="5" y="1" width="1" height="1" fill="#f4eeff"/>' +
+      '<rect x="3" y="2" width="5" height="2" fill="#40916c"/>' +
+      '<rect x="3" y="2" width="2" height="1" fill="#f4eeff"/>' +
+      '<rect x="6" y="3" width="1" height="1" fill="#FF8FB1"/>' +
+      '<rect x="2" y="4" width="7" height="2" fill="#2d6a4f"/>' +
+      '<rect x="7" y="4" width="2" height="1" fill="#f4eeff"/>' +
+      '<rect x="3" y="5" width="1" height="1" fill="#F4C26B"/>' +
+      '<rect x="1" y="6" width="9" height="3" fill="#40916c"/>' +
+      '<rect x="1" y="6" width="2" height="1" fill="#f4eeff"/>' +
+      '<rect x="7" y="7" width="1" height="1" fill="#B8A1FF"/>' +
+      '<rect x="0" y="9" width="11" height="2" fill="#2d6a4f"/>' +
+      '<rect x="0" y="9" width="3" height="1" fill="#f4eeff"/>' +
+      '<rect x="8" y="9" width="3" height="1" fill="#f4eeff"/>' +
+      '<rect x="4" y="10" width="1" height="1" fill="#FF8FB1"/>' +
+      '<rect x="5" y="11" width="1" height="3" fill="#6b4423"/>' +
+      "</svg>";
+
+    [
+      { x: 4, w: 18, d: 3.2, l: -0.4 },
+      { x: 10, w: 14, d: 2.8, l: -1.7 },
+      { x: 19, w: 20, d: 3.8, l: -0.9 },
+      { x: 30, w: 15, d: 3.1, l: -2.1 },
+      { x: 41, w: 19, d: 3.5, l: -0.3 },
+      { x: 52, w: 16, d: 2.9, l: -1.4 },
+      { x: 63, w: 21, d: 3.7, l: -2.5 },
+      { x: 73, w: 15, d: 3.3, l: -0.8 },
+      { x: 82, w: 18, d: 3.0, l: -1.9 },
+      { x: 89, w: 14, d: 3.6, l: -0.6 },
+      { x: 95, w: 19, d: 3.4, l: -1.2 },
+    ].forEach(function (t) {
+      var el = document.createElement("div");
+      el.className = "winter-tree";
+      el.style.left = t.x + "%";
+      el.style.width = t.w + "px";
+      el.style.setProperty("--dur", t.d + "s");
+      el.style.setProperty("--del", t.l + "s");
+      el.innerHTML = treeSvg;
+      wl.appendChild(el);
+    });
+
+    for (var i = 0; i < 24; i++) {
+      var fl = document.createElement("div");
+      var sz = i % 3 === 0 ? 3 : 2;
+      fl.className = "winter-flake";
+      fl.style.left = ((i * 4.2 + (i % 5) * 1.3) % 99) + "%";
+      fl.style.width = sz + "px";
+      fl.style.height = sz + "px";
+      fl.style.setProperty("--dur", (3.2 + (i % 5) * 0.65) + "s");
+      fl.style.setProperty("--del", (-(i * 0.45)) + "s");
+      fl.style.setProperty("--dx", (i % 2 === 0 ? 8 : -8) + "px");
+      wl.appendChild(fl);
+    }
+  }
 })();
