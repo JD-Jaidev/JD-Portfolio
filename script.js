@@ -311,6 +311,20 @@
     "Projects: 1) Multi-Model RAG PDF Analyzer (Python, LangChain, FAISS), 2) FinShield – AI Security Platform (Python, FastAPI, RAG), 3) AI Resume Analyzer with ATS Score (Python, LangChain, RAG & LLMs). " +
     "Contact: jaidevsjd.10@gmail.com or the Postie contact wizard on the page.";
 
+  var JOKES = [
+    "Why do programmers prefer dark mode? Because light attracts bugs.",
+    "Why did the AI break up with its neural network? Too many hidden layers.",
+    "A SQL query walks into a bar, walks up to two tables and asks: 'Can I join you?'",
+    "There are 10 types of people in the world: those who understand binary, and those who don't.",
+    "Why do Python programmers wear glasses? Because they can't C#.",
+    "How many programmers does it take to change a light bulb? None, that's a hardware problem.",
+    "Why was the JavaScript developer sad? Because he didn't Node how to Express himself.",
+    "I told my model a joke about overfitting. It only laughed at the training data.",
+    "Debugging is like being the detective in a crime movie where you are also the murderer.",
+    "My code doesn't have bugs. It just develops unexpected features.",
+  ];
+  var lastJokeIdx = -1;
+
   // Byte: OpenRouter AI chatbot (falls back to local KB if no API key is set)
   var KB = [
     [
@@ -319,7 +333,14 @@
     ],
     [
       /(joke|funny|laugh)/i,
-      "Why do programmers prefer dark mode? Because light attracts bugs.",
+      function () {
+        var idx;
+        do {
+          idx = Math.floor(Math.random() * JOKES.length);
+        } while (idx === lastJokeIdx && JOKES.length > 1);
+        lastJokeIdx = idx;
+        return JOKES[idx];
+      },
     ],
     [
       /(hire|job|intern|open to|available|freelance|work with)/i,
@@ -378,7 +399,7 @@
       "I only know portfolio things right now. Add your OpenRouter API key in script.js for full AI chat!";
     KB.some(function (k) {
       if (k[0].test(t)) {
-        a = k[1];
+        a = typeof k[1] === "function" ? k[1]() : k[1];
         return true;
       }
     });
