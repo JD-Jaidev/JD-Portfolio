@@ -24,6 +24,7 @@ html {
 }
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 body {
   margin: 0;
@@ -2115,6 +2116,19 @@ html.talk-on {
 }
 .wm .whoami {
   transform: none;
+}
+.topper,
+#mascot,
+#bt,
+.pt {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.topper:focus:not(:focus-visible),
+#mascot:focus:not(:focus-visible),
+#bt:focus:not(:focus-visible),
+.pt:focus:not(:focus-visible) {
+  outline: none;
 }
 .topper {
   position: absolute;
