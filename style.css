@@ -702,6 +702,18 @@ nav .btn {
 .proj {
   cursor: pointer;
   transition: border-color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cover {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.proj:focus:not(:focus-visible),
+.cover:focus:not(:focus-visible) {
+  outline: none;
 }
 .proj::before {
   content: "";
@@ -759,11 +771,17 @@ footer .slogan {
   text-decoration: none;
   color: #5ad1e6;
 }
+.cmd span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .cmd s {
   text-decoration: none;
   color: var(--mute);
   font-size: 11px;
   align-self: center;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .cursor {
   display: inline-block;
