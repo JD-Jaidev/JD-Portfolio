@@ -2039,17 +2039,19 @@ html.talk-on {
 #perr {
   min-height: 22px;
   color: #ff7c8f;
-  font: 400 13px var(--mono);
-  margin: 8px 0 0;
+  font: 400 13px/1.55 var(--mono);
+  margin: 12px 0 14px;
 }
 .nav2 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 .nav2 .btn {
   padding: 10px 22px;
+  white-space: nowrap;
+  text-align: center;
 }
 .rv {
   display: grid;
@@ -2556,6 +2558,23 @@ html.talk-on {
   .reach {
     padding: 20px;
     gap: 20px;
+  }
+  .nav2 {
+    flex-direction: column-reverse;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .nav2 .btn,
+  #cp {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 14px;
+    text-align: center;
+  }
+  #perr {
+    font-size: 12px;
+    line-height: 1.65;
+    margin: 16px 0;
   }
   #mascot {
     right: 12px;

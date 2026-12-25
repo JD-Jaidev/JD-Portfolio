@@ -496,7 +496,7 @@
     wz = $("#wz"),
     D = {},
     step = 0,
-    TO = "you@company.com",
+    TO = "jaidevsjd.10@gmail.com",
     tT,
     rmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
   [$("#pt"), $("#pt0")].forEach(function (n) {
@@ -544,7 +544,7 @@
       },
       l: "Your name",
       t: "text",
-      ph: "JD",
+      ph: "Jaidev S",
       m: "wave",
     },
     {
