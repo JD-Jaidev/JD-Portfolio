@@ -322,6 +322,12 @@
     "I told my model a joke about overfitting. It only laughed at the training data.",
     "Debugging is like being the detective in a crime movie where you are also the murderer.",
     "My code doesn't have bugs. It just develops unexpected features.",
+    "Why did the developer go broke? Because he used up all his cache.",
+    "A machine learning algorithm walks into a bar. The bartender asks, 'What'll you have?' It says, 'What's everyone else having?'",
+    "Why do Java developers hate nature? Too many trees, not enough garbage collection.",
+    "Git commit -m 'fixed bug' — famous last words before creating three more.",
+    "I asked my LLM to write clean code. It gave me a poem about soap.",
+    "99 little bugs in the code, 99 little bugs. Take one down, patch it around... 127 little bugs in the code.",
   ];
   var lastJokeIdx = -1;
 
